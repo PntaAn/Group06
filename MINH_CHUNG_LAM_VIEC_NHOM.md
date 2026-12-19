@@ -10,11 +10,11 @@ Nhóm 6 làm việc trực tiếp qua nền tảng GitHub trong buổi thực h�
 
 | STT | Thành viên | MSSV | Tài khoản GitHub | Vai trò | Phụ trách chính & Sản phẩm bàn giao |
 |---|---|---|---|---|---|
-| 1 | Phạm Nguyễn Thành An | [MSSV của An] | `@PntaAn` | Trưởng nhóm | Khởi tạo kho lưu trữ `Group06`, phân quyền cộng tác viên, rà soát và duyệt gộp (merge) toàn bộ tệp vào nhánh `main`. |
-| 2 | Nguyễn Thanh Tùng | [MSSV của Tùng] | `@sktt1tungcter-cloud` | Kỹ sư dữ liệu | Thu thập bộ dữ liệu **UCI Student Performance**, kiểm tra cấu trúc biến (`studytime`, `absences`, `G1`, `G2`, `G3`) và xuất tệp dữ liệu đã làm sạch (`Clean file.csv`). |
-| 3 | Đỗ Đức Anh | [MSSV của Đức Anh] | `@[user-duc-anh]` | Phân tích dữ liệu | Thực hiện phân tích khám phá (EDA) giải quyết Câu hỏi 1: đo lường mức độ tương quan giữa thời gian tự học, số buổi vắng với điểm cuối kỳ. |
-| 4 | Nguyễn Hoàng Long | [MSSV của Long] | `@[user-hoang-long]` | Kiểm định & Mô hình | Lập trình phân tích đa biến, đánh giá tác động của các biến nhiễu và thiên lệch mẫu để giải quyết Câu hỏi 2 (*cần thận trọng gì khi kết luận*). |
-| 5 | Minh Quân | [MSSV của Quân] | `@[user-minh-quan]` | Trực quan & Tài liệu | Thiết kế biểu đồ trực quan, biên soạn `README.md` theo đúng 2 câu hỏi dẫn dắt của Đề 6 và tổng hợp báo cáo minh chứng làm việc nhóm. |
+| 1 | Phạm Nguyễn Thành An | 1248971 | `@PntaAn` | Trưởng nhóm | Khởi tạo kho lưu trữ `Group06`, phân quyền cộng tác viên, rà soát và duyệt gộp (merge) toàn bộ tệp vào nhánh `main`. |
+| 2 | Nguyễn Thanh Tùng | 1517971 | `@sktt1tungcter-cloud` | Kỹ sư dữ liệu | Thu thập bộ dữ liệu **UCI Student Performance**, kiểm tra cấu trúc biến (`studytime`, `absences`, `G1`, `G2`, `G3`) và xuất tệp dữ liệu đã làm sạch (`Clean file.csv`). |
+| 3 | Đỗ Đức Anh | 1249071 | `@[user-duc-anh]` | Phân tích dữ liệu | Thực hiện phân tích khám phá (EDA) giải quyết Câu hỏi 1: đo lường mức độ tương quan giữa thời gian tự học, số buổi vắng với điểm cuối kỳ. |
+| 4 | Nguyễn Hoàng Long | 1243070  | `@[user-hoang-long]` | Kiểm định & Mô hình | Lập trình phân tích đa biến, đánh giá tác động của các biến nhiễu và thiên lệch mẫu để giải quyết Câu hỏi 2 (*cần thận trọng gì khi kết luận*). |
+| 5 | Minh Quân | 1517871] | `@[user-minh-quan]` | Trực quan & Tài liệu | Thiết kế biểu đồ trực quan, biên soạn `README.md` theo đúng 2 câu hỏi dẫn dắt của Đề 6 và tổng hợp báo cáo minh chứng làm việc nhóm. |
 
 ## 2. Quy trình làm việc
 
