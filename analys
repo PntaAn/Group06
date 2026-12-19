@@ -1,0 +1,70 @@
+import pandas as pd, numpy as np, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt, seaborn as sns
+from scipy import stats
+import statsmodels.formula.api as smf
+sns.set_theme(style="whitegrid", font_scale=1.1)
+df = pd.read_csv(DATA_URL if IN_COLAB else "data/student-mat.csv", sep=";", quotechar='"')
+for c in ["G1","G2","G3","absences","studytime","failures"]:
+    df[c] = pd.to_numeric(df[c], errors="coerce")
+print("shape", df.shape, "NA", int(df.isna().sum().sum()), "dups", int(df.duplicated().sum()))
+print("G3==0:", int((df.G3==0).sum()))
+lab = {1:"<2h",2:"2-5h",3:"5-10h",4:">10h"}
+df["studytime_lbl"] = pd.Categorical(df.studytime.map(lab), categories=list(lab.values()), ordered=True)
+df.to_csv("data/student_clean.csv", index=False)
+d = df[df.G3>0].copy()
+
+print(df.groupby("studytime_lbl", observed=True)["G3"].agg(["count","mean","median","std"]).round(2))
+for name,x in [("all",df),("G3>0",d)]:
+    print(name,"studytime~G3", stats.spearmanr(x.studytime,x.G3))
+    print(name,"absences~G3", stats.spearmanr(x.absences,x.G3))
+print("kruskal", stats.kruskal(*[g.G3.values for _,g in df.groupby("studytime")]))
+m1 = smf.ols("G3 ~ studytime + absences", data=df).fit()
+m2 = smf.ols("G3 ~ studytime + absences + failures + G1", data=d).fit()
+print(m1.summary().tables[1]); print(m2.summary().tables[1]); print("R2", m1.rsquared, m2.rsquared)
+
+# Fig1 boxplot studytime
+fig,ax=plt.subplots(figsize=(8,5.5))
+sns.boxplot(data=df,x="studytime_lbl",y="G3",ax=ax,color="#9ecae1")
+sns.stripplot(data=df,x="studytime_lbl",y="G3",ax=ax,color="#08306b",alpha=.25,size=3)
+ax.set(xlabel="Thời gian tự học mỗi tuần",ylabel="Điểm cuối kỳ G3 (0-20)",title="Điểm cuối kỳ theo thời gian tự học")
+plt.tight_layout(); plt.savefig("figures/01_studytime_vs_G3.png",dpi=200); plt.close()
+
+# Fig2 absences scatter
+fig,ax=plt.subplots(figsize=(8,5.5))
+sns.regplot(data=df,x="absences",y="G3",lowess=True,scatter_kws={"alpha":.4,"s":22},line_kws={"color":"crimson"},ax=ax)
+ax.set(xlabel="Số buổi vắng",ylabel="Điểm cuối kỳ G3 (0-20)",title="Số buổi vắng và điểm cuối kỳ (đường LOWESS)")
+plt.tight_layout(); plt.savefig("figures/02_absences_vs_G3.png",dpi=200); plt.close()
+
+# Fig3 correlation heatmap
+cols=["studytime","absences","failures","G1","G2","G3"]
+fig,ax=plt.subplots(figsize=(7,5.5))
+sns.heatmap(df[cols].corr(method="spearman"),annot=True,fmt=".2f",cmap="RdBu_r",vmin=-1,vmax=1,ax=ax)
+ax.set_title("Tương quan Spearman")
+plt.tight_layout(); plt.savefig("figures/03_correlation_heatmap.png",dpi=200); plt.close()
+
+# Fig4 caution: G3 distribution incl zeros & with/without zeros correlation
+fig,axs=plt.subplots(1,2,figsize=(11,4.8))
+sns.histplot(df.G3,bins=21,ax=axs[0],color="#6baed6"); axs[0].set(title="Phân bố G3 (có cột G3 = 0)",xlabel="G3",ylabel="Số học sinh")
+rows=[]
+for nm,x in [("Tất cả",df),("Bỏ G3=0",d)]:
+    rows.append((nm,"studytime",stats.spearmanr(x.studytime,x.G3)[0]))
+    rows.append((nm,"absences",stats.spearmanr(x.absences,x.G3)[0]))
+r=pd.DataFrame(rows,columns=["Mẫu","Biến","rho"])
+sns.barplot(data=r,x="Biến",y="rho",hue="Mẫu",ax=axs[1]); axs[1].axhline(0,color="k",lw=.8)
+axs[1].set(title="Hệ số Spearman với G3: có và không có G3=0",ylabel="rho")
+plt.tight_layout(); plt.savefig("figures/04_caution_zero_grades.png",dpi=200); plt.close()
+
+# Fig5 regression coefficients
+def coefs(m,name):
+    ci=m.conf_int(); return pd.DataFrame({"term":m.params.index,"coef":m.params.values,"lo":ci[0].values,"hi":ci[1].values,"model":name})
+c=pd.concat([coefs(m1,"Chỉ studytime + absences"),coefs(m2,"Thêm failures + G1 (bỏ G3=0)")])
+c=c[c.term!="Intercept"]fig,ax=plt.subplots(figsize=(8,5))
+for i,(nm,g) in enumerate(c.groupby("model")):
+    y=np.arange(len(g))+i*0.25
+    ax.errorbar(g.coef,y,xerr=[g.coef-g.lo,g.hi-g.coef],fmt="o",capsize=3,label=nm)
+terms=list(c[c.model==c.model.iloc[0]].term)
+allt=sorted(c.term.unique(),key=lambda t:list(c.term).index(t))
+ax.set_yticks(np.arange(len(allt))+0.125); ax.set_yticklabels(allt)
+ax.axvline(0,color="k",lw=.8); ax.legend(fontsize=9); ax.set(title="Hệ số hồi quy (khoảng tin cậy 95%)",xlabel="Thay đổi G3 trên mỗi đơn vị")
+plt.tight_layout(); plt.savefig("figures/05_regression_coefficients.png",dpi=200); plt.close()
