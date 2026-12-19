@@ -30,7 +30,7 @@ Dự án này nghiên cứu bộ dữ liệu **Students Performance Dataset** nh
 * **Phạm Nguyễn Thành An (Nhóm trưởng):** Lập kế hoạch dự án, điều phối công việc, tổ chức cấu trúc kho lưu trữ GitHub và kiểm tra lại toàn bộ mã nguồn cùng kết quả cuối cùng.
 * **Nguyễn Thanh Tùng:** Thu thập dữ liệu từ Kaggle, làm sạch dữ liệu, xử lý các giá trị bị thiếu và tiền xử lý các đặc trưng (features).
 * **Đỗ Đức Anh:** Thực hiện phân tích dữ liệu khám phá (EDA), thống kê mô tả và trực quan hóa dữ liệu (vẽ các biểu đồ phân tích).
-* **Nguyễn Thành Long:** Xây dựng, huấn luyện và đánh giá độ chính xác của các mô hình học máy dự đoán điểm số.
+* **Nguyễn Hoàng Long:** Xây dựng, huấn luyện và đánh giá độ chính xác của các mô hình học máy dự đoán điểm số.
 * **Minh Quân:** Soạn thảo và định dạng tài liệu `README.md`, tổng hợp các kết quả nghiên cứu chính và chuẩn bị slide thuyết trình.
 
 ## AI use (Sử dụng công cụ AI)
